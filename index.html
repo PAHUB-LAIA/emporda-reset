@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Empordà Reset · PAHUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF9F6; --sand:#E9DFCB; --ink:#15181C; --ink-text:#1A1D21;
+    --body:#3E434A; --muted:#4E545C; --label:#5D636B;
+    --accent:#17181A; --accent-hover:#000; --accent-dark:#D8CBB0;
+    --hair:rgba(26,29,33,0.12); --hair-dark:rgba(255,255,255,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--body);font-family:'Manrope',sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .anton{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.0;color:var(--ink-text)}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:var(--accent)}
+  section{padding:150px 48px}
+  .wrap{max-width:1180px;margin:0 auto}
+  a{color:inherit}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 34px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:background .2s;border:none;cursor:pointer}
+  .btn:hover{background:var(--accent-hover)}
+  .btn-ghost{background:transparent;border:1px solid var(--hair-dark);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,0.08)}
+  .photo{background:#e7ddcb;border-radius:6px;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:34px 48px 0;overflow:hidden}
+  .hero-photo{position:absolute;inset:0}
+  .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
+  .slide.active{opacity:1}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(rgba(15,17,20,0.46),rgba(15,17,20,0.4))}
+  .hero-top,.hero-mid,.hero-bottom{position:relative;z-index:2}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .brand{color:#fff;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+  .brand small{display:block;font-weight:400;letter-spacing:.1em;opacity:.85;font-size:10px;margin-top:4px}
+  .hero-mid{margin:auto 0;max-width:900px;padding:40px 0}
+  .hero-mid .eyebrow{color:var(--accent-dark)}
+  .hero h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;color:#fff;font-size:112px;line-height:0.94;letter-spacing:0.01em;margin:20px 0 28px}
+  .hero h1 .dot{display:inline-block;width:18px;height:18px;background:#fff;border-radius:50%;margin-left:12px;vertical-align:baseline}
+  .hero-lines{color:rgba(255,255,255,.94);font-weight:300;font-size:21px;max-width:620px;margin-bottom:18px}
+  .hero-price{color:rgba(255,255,255,.82);font-size:14px;letter-spacing:.04em;margin-bottom:30px}
+  .hero-bottom{border-top:1px solid var(--hair-dark);display:flex;padding:26px 0;flex-wrap:wrap}
+  .pillar{color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:0 26px;border-left:1px solid var(--hair-dark)}
+  .pillar:first-child{padding-left:0;border-left:none}
+
+  /* TWO-COLUMN */
+  .two-col{display:grid;grid-template-columns:1fr 2.2fr;gap:60px}
+  .two-col h2{font-size:66px}
+  .lead{font-weight:300;font-size:21px;color:var(--muted);margin-top:26px}
+  .lead .em{color:var(--ink-text);font-weight:500}
+  .stack{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+  .stack p{font-weight:300;font-size:22px;color:var(--muted)}
+  .stack p:last-child{color:var(--ink-text);font-weight:500}
+
+  /* VIDEO */
+  .videowrap{margin:46px auto 0;max-width:820px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.14)}
+  .videowrap video{width:100%;height:auto;display:block}
+
+  /* ROWS */
+  .sand{background:var(--sand)}
+  .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:52px}
+  .row{display:flex;gap:16px;padding:24px 0;border-bottom:1px solid var(--hair)}
+  .check{flex:0 0 auto;margin-top:3px;color:var(--accent)}
+  .row h4{font-size:19px;color:var(--ink-text);font-weight:600;margin-bottom:5px}
+  .row p{font-size:15px;color:var(--muted)}
+
+  /* SETTING */
+  .statement{font-size:46px;max-width:960px;margin-top:18px}
+  .tags{display:flex;gap:30px;flex-wrap:wrap;margin-top:40px}
+  .tag{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--label);display:flex;align-items:center;gap:9px}
+  .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .setting-media{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+  .setting-media .photo{height:520px}
+
+  /* HIGHLIGHT */
+  .highlight{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .highlight .photo{height:600px}
+  .highlight h2{font-size:58px;margin:14px 0 20px}
+  .highlight p{color:var(--muted);font-weight:300;font-size:19px;margin-bottom:14px}
+
+  /* TIMELINE */
+  .tl{margin-top:60px;border-left:2px solid var(--hair);padding-left:44px;display:flex;flex-direction:column;gap:60px}
+  .day{position:relative}
+  .day::before{content:"";position:absolute;left:-54px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+  .day .eyebrow{color:var(--accent)}
+  .day h3{font-size:38px;margin:10px 0 18px}
+  .day ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .day li{padding-left:20px;position:relative;color:var(--muted)}
+  .day li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--hair)}
+  .day .photo{height:440px;margin-top:22px}
+  .track{font-style:normal;color:var(--ink-text);font-weight:500}
+
+  /* CAROUSEL */
+  .carousel-head{display:flex;justify-content:space-between;align-items:flex-end;margin:70px 0 24px}
+  .carousel-head .eyebrow{color:var(--label)}
+  .carousel-nav{display:flex;gap:10px}
+  .cbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink-text);transition:.2s;font-size:18px}
+  .cbtn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+  .carousel::-webkit-scrollbar{display:none}
+  .carousel .photo{flex:0 0 300px;height:400px;scroll-snap-align:start}
+
+  /* MOSAIC */
+  .mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:16px;margin-top:52px}
+  .mosaic .big{grid-column:span 2;grid-row:span 2}
+  .mosaic .wide{grid-column:span 2}
+  .mosaic .photo{height:100%}
+
+  /* VENUES */
+  .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:52px}
+  .vcard{border:1px solid var(--hair);border-radius:16px;padding:32px 30px;background:var(--bg)}
+  .vcard h4{font-size:26px;margin-bottom:10px;color:var(--ink-text)}
+  .vcard p{font-size:15px;color:var(--muted);margin-bottom:18px}
+  .vtag{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--hair);border-radius:999px;padding:7px 14px;display:inline-block}
+
+  /* DARK */
+  .dark{background:var(--ink);color:#fff}
+  .dark .eyebrow{color:var(--accent-dark)}
+  .dark h2{color:#fff;font-size:66px}
+  .dark .row{border-bottom:1px solid var(--hair-dark)}
+  .dark .row h4{color:#fff}
+  .dark .row p{color:rgba(255,255,255,.65)}
+  .dark .check{color:var(--accent-dark)}
+  .dark .lead{color:rgba(255,255,255,.72)}
+  .dark .lead .em{color:#fff}
+
+  /* FOR YOU */
+  .foryou h2{font-size:58px;margin-bottom:34px}
+  .toggles{display:flex;gap:16px;flex-wrap:wrap}
+  .toggle{border:1px solid var(--hair);border-radius:14px;overflow:hidden;flex:1;min-width:280px}
+  .toggle summary{list-style:none;cursor:pointer;padding:22px 26px;font-size:19px;font-weight:600;color:var(--ink-text);display:flex;justify-content:space-between;align-items:center}
+  .toggle summary::-webkit-details-marker{display:none}
+  .toggle summary .plus{color:var(--accent);font-size:24px;font-weight:300;transition:.2s}
+  .toggle[open] summary .plus{transform:rotate(45deg)}
+  .toggle .body{padding:0 26px 24px}
+  .toggle .body li{list-style:none;padding:10px 0;border-top:1px solid var(--hair);color:var(--muted);font-size:15px}
+
+  /* FINAL */
+  .final{text-align:center}
+  .final h2{font-size:74px;line-height:1.03}
+  .final p{color:var(--accent-dark);margin:26px 0 36px;font-size:17px;letter-spacing:.04em}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.6);padding:50px 48px;text-align:center;font-size:13px;letter-spacing:.06em}
+  footer .tag-line{margin-top:10px;opacity:.6}
+
+  @media(max-width:860px){
+    section{padding:90px 22px}
+    .hero{padding:24px 22px 0}
+    .hero h1{font-size:52px}
+    .hero h1 .dot{width:12px;height:12px}
+    .hero-lines{font-size:18px}
+    .pillar{border-left:none;padding:6px 0;flex:0 0 50%}
+    .two-col{grid-template-columns:1fr;gap:26px}
+    .two-col h2,.dark h2,.foryou h2{font-size:38px}
+    .statement{font-size:30px}
+    .rows,.vgrid{grid-template-columns:1fr}
+    .setting-media,.highlight{grid-template-columns:1fr}
+    .setting-media .photo{height:360px}
+    .highlight .photo{height:380px}
+    .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+    .mosaic .big,.mosaic .wide{grid-column:span 2}
+    .final h2{font-size:40px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-photo">
+    <div class="slide active" style="background-image:url('assets/mt_w2.jpg')"></div>
+    <div class="slide" style="background-image:url('assets/mt_w1.jpg')"></div>
+    <div class="slide" style="background-image:url('assets/mt_garden.jpg')"></div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-top">
+    <div class="brand">PAHUB<small>Events &amp; Experiences · by Laia Sala</small></div>
+    <a href="#call" class="btn btn-ghost">Book a call</a>
+  </div>
+  <div class="hero-mid">
+    <div class="eyebrow">Corporate offsites &amp; incentives · Costa Brava, Spain</div>
+    <h1>The Empordà<br>Reset<span class="dot"></span></h1>
+    <p class="hero-lines">A repeatable 3-day format for groups of 15–40.<br>Coast, nature and Michelin-level food, 90 minutes from Barcelona.</p>
+    <p class="hero-price">A side of Spain most groups have never seen</p>
+    <a href="#call" class="btn">Let's design yours</a>
+  </div>
+  <div class="hero-bottom">
+    <span class="pillar">Coast</span>
+    <span class="pillar">Nature</span>
+    <span class="pillar">Gastronomy</span>
+    <span class="pillar">Reconnection</span>
+  </div>
+</header>
+
+<!-- WHY -->
+<section>
+  <div class="wrap two-col">
+    <div class="eyebrow">Why Empordà</div>
+    <div>
+      <h2 class="anton">Substance over spectacle.</h2>
+      <div class="stack">
+        <p>The Costa Brava, without the crowds.</p>
+        <p>Hidden coves, medieval villages, a protected natural park.</p>
+        <p>One of Europe's densest clusters of top gastronomy.</p>
+        <p>A private estate that handles full buy-outs, so your group has the place to itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="sand">
+  <div class="wrap" style="text-align:center">
+    <div class="eyebrow">A little taste</div>
+    <h2 class="anton" style="font-size:58px;margin-top:14px">How it looks.</h2>
+    <div class="videowrap">
+      <video autoplay muted loop playsinline poster="assets/mt_w1.jpg">
+        <source src="assets/hero.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- TAKE HOME -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What the group takes home</div>
+    <h2 class="anton" style="font-size:58px;margin-top:14px">More than a trip.</h2>
+    <div class="rows">
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Real reconnection</h4><p>Space and time designed in — not a packed agenda people survive.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>A sense of place</h4><p>Coves, masies and landscapes that make the destination part of the story.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Unforgettable food</h4><p>Michelin-level gastronomy as a shared experience, not just a dinner.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Choice, not pressure</h4><p>Optional tracks and genuine free time for those who'd rather talk than do.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Effortless logistics</h4><p>One point of contact, suppliers vetted, nothing left to chance.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>A story worth sharing</h4><p>Photo-ready moments your client is proud to show their people.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SETTING -->
+<section class="sand">
+  <div class="wrap">
+    <div class="eyebrow">The setting</div>
+    <p class="statement anton">Where the Pyrenees meet the Mediterranean, and nobody is in a hurry.</p>
+    <div class="tags">
+      <span class="tag">Cap de Creus natural park</span>
+      <span class="tag">Medieval villages</span>
+      <span class="tag">Hidden coves</span>
+      <span class="tag">Roca-brothers gastronomy</span>
+    </div>
+    <div class="setting-media">
+      <div class="photo"><img src="assets/mt_w1.jpg" alt="A hidden cove on the Costa Brava"></div>
+      <div class="photo"><img src="assets/mt_0578.jpg" alt="A whitewashed fishing village at golden hour"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT -->
+<section>
+  <div class="wrap highlight">
+    <div class="photo"><img src="assets/mt_15.jpg" alt="The private estate lit up at night"></div>
+    <div>
+      <div class="eyebrow">The moment</div>
+      <h2 class="anton">Dinner that goes long.</h2>
+      <p>A table under the stars, wine from the valley next door, and nowhere to be. This is the night the group loosens up — the part of the trip people still bring up months later.</p>
+      <p>It's also the image your client keeps, and the reason they come back to you for the next one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section class="sand">
+  <div class="wrap">
+    <div class="eyebrow">Sample itinerary · fully personalizable</div>
+    <h2 class="anton" style="font-size:58px;margin-top:14px">Three days, one story.</h2>
+    <div class="tl">
+      <div class="day">
+        <div class="eyebrow">Day 1</div>
+        <h3 class="anton">Arrive &amp; land</h3>
+        <ul>
+          <li>Private transfer from Barcelona / Girona</li>
+          <li>Check-in at a buy-out private estate</li>
+          <li>Welcome dinner in a candlelit courtyard — local wines, one long table, no stage</li>
+        </ul>
+        <div class="photo"><img src="assets/mt_hall.jpg" alt="Inside the villa"></div>
+      </div>
+      <div class="day">
+        <div class="eyebrow">Day 2</div>
+        <h3 class="anton">Work &amp; reconnect</h3>
+        <ul>
+          <li>Morning working session — natural light, outdoor breakout areas</li>
+          <li>Lunch on the terrace</li>
+          <li><span class="track">Afternoon, choose a track:</span> sail out to a hidden cove · winery &amp; wine tasting · bike ride or beachside hike · free time (full list below)</li>
+          <li>Evening: wine tasting with local cheeses, dinner at a Michelin-star restaurant, or drinks in the village</li>
+        </ul>
+        <div class="photo"><img src="assets/cb_tossabeach.jpg" alt="A cove beach below an old town"></div>
+      </div>
+      <div class="day">
+        <div class="eyebrow">Day 3</div>
+        <h3 class="anton">Taste &amp; close</h3>
+        <ul>
+          <li>Slow morning by the pool</li>
+          <li>Signature long lunch — Empordà cooking and local wines</li>
+          <li>Unhurried farewell, then transfers</li>
+        </ul>
+        <div class="photo"><img src="assets/mt_w1.jpg" alt="A hidden cove on the Costa Brava"></div>
+      </div>
+    </div>
+
+    <!-- CAROUSEL -->
+    <div class="carousel-head">
+      <div class="eyebrow">A glimpse · scroll</div>
+      <div class="carousel-nav">
+        <button class="cbtn" onclick="scrollCar(-1)" aria-label="Previous">&#8592;</button>
+        <button class="cbtn" onclick="scrollCar(1)" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+    <div class="carousel" id="car">
+      <div class="photo"><img src="assets/mt_w2.jpg" alt="Calella de Palafrugell"></div>
+      <div class="photo"><img src="assets/cb_cove.jpg" alt="A turquoise cove"></div>
+      <div class="photo"><img src="assets/cb_pals.jpg" alt="A medieval Empordà village"></div>
+      <div class="photo"><img src="assets/cb_tossa.jpg" alt="Tossa de Mar castle over the sea"></div>
+      <div class="photo"><img src="assets/mt_0578.jpg" alt="Village at golden hour"></div>
+      <div class="photo"><img src="assets/cb_girona.jpg" alt="Girona old town on the river"></div>
+      <div class="photo"><img src="assets/cb_tossabeach.jpg" alt="A cove beach below an old town"></div>
+      <div class="photo"><img src="assets/mt_w1.jpg" alt="Hidden cove"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Experiences on offer</div>
+    <h2 class="anton" style="font-size:58px;margin-top:14px">Pick the days you want.</h2>
+    <div class="rows">
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Sail the Costa Brava</h4><p>A private boat to coves you can only reach from the water — swim stops and lunch on board.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Catalan villages</h4><p>Medieval stone towns and whitewashed fishing villages — food, wine and slow afternoons.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Winery &amp; wine tasting</h4><p>Visit a local estate and taste the wines of the Empordà.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Bike ride &amp; beach hike</h4><p>Ride through the countryside or hike the coastal paths by the sea.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Michelin-star dinner</h4><p>A night out at one of the region's starred restaurants.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Hot-air balloon ride</h4><p>Sunrise over the Empordà plain — unforgettable.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Gastronomic routes</h4><p>Guided tastings and food trails across the region.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Culture in Girona</h4><p>Guided cultural visits to Girona's old town — and much more.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Kayak &amp; snorkel</h4><p>Paddle and snorkel the clear water of the Costa Brava's hidden calas.</p></div></div>
+      <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Nature &amp; coastal trails</h4><p>Walk the Camí de Ronda along the cliffs, or the Medes Islands marine reserve.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOMMODATION -->
+<section class="sand">
+  <div class="wrap">
+    <div class="eyebrow">Where they stay</div>
+    <h2 class="anton" style="font-size:58px;margin:14px 0 20px">A private villa, or a boutique hotel.</h2>
+    <p class="lead" style="max-width:740px;margin-top:0">We match the stay to the group and the budget — a whole private estate in exclusive use, or a design boutique hotel. Several options depending on the package; this is one of them.</p>
+    <div class="mosaic">
+      <div class="photo big"><img src="assets/mt_15.jpg" alt="The estate at night"></div>
+      <div class="photo wide"><img src="assets/mt_garden.jpg" alt="Aerial of the estate and grounds"></div>
+      <div class="photo wide"><img src="assets/mt_hall.jpg" alt="Vaulted interior space"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VENUE OPTIONS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Venue options · by budget &amp; season</div>
+    <h2 class="anton" style="font-size:58px;margin-top:14px">One format, your pick of homes.</h2>
+    <p class="lead" style="max-width:740px">We match the venue to the group, the budget and the time of year — the experience stays the same.</p>
+    <div class="vgrid">
+      <div class="vcard">
+        <h4 class="anton" style="text-transform:uppercase;letter-spacing:.03em;font-weight:400">Private villa &amp; spa</h4>
+        <p>A whole estate in exclusive use — 10 suites + 1, up to ~30 guests. The most intimate, place-to-yourselves option.</p>
+        <span class="vtag">Private buy-out · intimate</span>
+      </div>
+      <div class="vcard">
+        <h4 class="anton" style="text-transform:uppercase;letter-spacing:.03em;font-weight:400">Design boutique hotel &amp; spa</h4>
+        <p>A restored Empordà estate turned design-led boutique hotel, with spa and grounds. Elevated but relaxed.</p>
+        <span class="vtag">Boutique · design-led</span>
+      </div>
+      <div class="vcard">
+        <h4 class="anton" style="text-transform:uppercase;letter-spacing:.03em;font-weight:400">5★ Relais &amp; Châteaux masia</h4>
+        <p>A refined 18th-century farmhouse — one of the Empordà's benchmark luxury country hotels and restaurants.</p>
+        <span class="vtag">5★ · luxury</span>
+      </div>
+      <div class="vcard">
+        <h4 class="anton" style="text-transform:uppercase;letter-spacing:.03em;font-weight:400">Beachfront lifestyle resort</h4>
+        <p>A new-generation seafront resort on the Costa Brava — energy, pools and the beach for larger, livelier groups.</p>
+        <span class="vtag">Beachfront · larger groups</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDED / FLEX -->
+<section class="dark">
+  <div class="wrap two-col">
+    <div class="eyebrow">Designed &amp; run by PAHUB</div>
+    <div>
+      <h2 class="anton">What's handled.</h2>
+      <div class="rows">
+        <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>On-site coordination</h4><p>Throughout the program, start to finish.</p></div></div>
+        <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Curated supplier network</h4><p>Venues, restaurants, activities, transfers.</p></div></div>
+        <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Supplier &amp; rate negotiation</h4><p>We negotiate venues, suppliers and rates on your behalf.</p></div></div>
+        <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Participant landing page</h4><p>Agenda, registration and menu selection, per guest.</p></div></div>
+        <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>One point of contact</h4><p>Before, during and after the event.</p></div></div>
+        <div class="row"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Fully branded &amp; welcome packs</h4><p>Your client's brand on the welcome gifts, the venue, the boat and the cars.</p></div></div>
+      </div>
+
+      <h3 class="anton" style="font-size:26px;margin:46px 0 16px;color:#fff">We tailor to each client</h3>
+      <ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 32px">
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;opacity:.5">—</span>Group size</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;opacity:.5">—</span>Program vs. downtime</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;opacity:.5">—</span>The focus: wellness, networking, culture, food, nature or coast</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;opacity:.5">—</span>The venue &amp; budget tier</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;opacity:.5">—</span>The number of nights</li>
+      </ul>
+      <p class="lead" style="margin-top:22px">The best locations, activities and restaurants stay the same — that's what makes it repeatable and reliable. What changes is how we shape them around each group.</p>
+
+      <p class="lead" style="margin-top:28px;opacity:.75">The exact scope, inclusions and rates we shape together on a quick follow-up call, once we know your group.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOR YOU -->
+<section class="foryou">
+  <div class="wrap">
+    <div class="eyebrow">A quick gut-check</div>
+    <h2 class="anton">Is this the right fit?</h2>
+    <div class="toggles">
+      <details class="toggle" open>
+        <summary>A great fit if… <span class="plus">+</span></summary>
+        <div class="body">
+          <ul>
+            <li>Groups of 15–40 — we start with this intimate format, not larger</li>
+            <li>Offsites, client incentives or leadership programs</li>
+            <li>Clients who value real experiences over city-hotel conferences</li>
+            <li>Returning groups that need a fresh destination</li>
+          </ul>
+        </div>
+      </details>
+      <details class="toggle">
+        <summary>Not the right format if… <span class="plus">+</span></summary>
+        <div class="body">
+          <ul>
+            <li>You need a pure city-hotel conference with no destination</li>
+            <li>Very large groups needing a convention centre</li>
+            <li>Lowest-price-wins procurement with no room for design</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <div style="margin-top:50px">
+      <span class="eyebrow">Same format, other destinations</span>
+      <p class="lead" style="max-width:720px">Not only Empordà — <span class="em">Southern Spain</span> (a private Andalusian hacienda) and <span class="em">Ibiza</span> (hidden-coast calm, serious wellness, off-season) run on the same repeatable model.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Why partner with PAHUB</div>
+    <h2 class="anton" style="font-size:58px;margin-top:14px">Your partner on the ground in Spain.</h2>
+    <div class="vgrid">
+      <div class="vcard">
+        <h4 class="anton" style="text-transform:uppercase;letter-spacing:.03em;font-weight:400">Local, on the ground</h4>
+        <p>Contacts, venues and suppliers across the Empordà you won't reach from abroad.</p>
+      </div>
+      <div class="vcard">
+        <h4 class="anton" style="text-transform:uppercase;letter-spacing:.03em;font-weight:400">Destination know-how</h4>
+        <p>We know the region inside out — when to go, where, and what actually works for a group.</p>
+      </div>
+      <div class="vcard">
+        <h4 class="anton" style="text-transform:uppercase;letter-spacing:.03em;font-weight:400">A real track record</h4>
+        <p>Offsites and retreats already delivered here and across Spain — Empordà, Cádiz, Ibiza.</p>
+      </div>
+      <div class="vcard">
+        <h4 class="anton" style="text-transform:uppercase;letter-spacing:.03em;font-weight:400">You stay the brand</h4>
+        <p>White-label. Your client stays yours — PAHUB works quietly behind you.</p>
+      </div>
+      <div class="vcard">
+        <h4 class="anton" style="text-transform:uppercase;letter-spacing:.03em;font-weight:400">One partner, fully handled</h4>
+        <p>You bring the client; we run the whole operation on the ground, start to finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark final" id="call">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--accent-dark)">Let's talk</div>
+    <h2 class="anton" style="margin-top:18px">Bring your group<br>to a Spain they<br>haven't seen.</h2>
+    <p>Book a 30-minute call.<br>I'll walk you through the full proposal, tailored to your client.</p>
+    <a href="https://pahub.es/" target="_blank" rel="noopener" class="btn">Book a 30-min call</a>
+  </div>
+</section>
+
+<footer>
+  <a href="https://pahub.es/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Organized by PAHUB · Laia Sala</a>
+  <div class="tag-line">Repeatable corporate experiences in Spain — designed, not improvised.</div>
+</footer>
+
+<script>
+  function scrollCar(dir){
+    document.getElementById('car').scrollBy({left:dir*316,behavior:'smooth'});
+  }
+  // Hero slideshow
+  (function(){
+    var slides=document.querySelectorAll('.hero .slide');
+    if(slides.length<2)return;
+    var i=0;
+    setInterval(function(){
+      slides[i].classList.remove('active');
+      i=(i+1)%slides.length;
+      slides[i].classList.add('active');
+    },4500);
+  })();
+</script>
+</body>
+</html>
